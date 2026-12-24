@@ -1,141 +1,88 @@
-### Nemo v4.2
+**NEMO**
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+**PROJECT DESCRIPTION**:-
+Nemo is a website based on the concept of lost and found specially made for college students.It is a platform where students can report lost or found belongings and search for items reported by others.The application helps connect students who have lost their belongings with those who have found them. It is built using Python and Flask.
 
-# Table of contents
+**FEATURES**:-
+- Report a lost item with its relevant details.
+- Report an item that you have found.
+- Search for lost and found items.
+- Filter items based on their type and category.
+- View the number of matching search results.
 
-- [Features](#feature)
-- [Instalation](#setup-guide)
-- [Deployment](#deploy)
-- [Screenshots](#screenshots)
+**REQUIREMENTS**:-
+- Python
+- pip (Python package installer)
+- Flask
+- python-dotenv
 
-## License
+**INSTALLATION & SETUP**:-
+1. Download or clone the repository.
+Obtain project files from Github.
+      
+2. Open the project folder in the terminal.
+Following commands should be executed inside project directory
 
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
+3. Create a virtual environment.
 
-#### FEATURES
-
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
-
-## How to install
-
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
-
-1. Start MongoDB on port 27017
-2. Run the project
-
-```
-npm start
+```powershell
+python -m venv .venv
 ```
 
-2. Install everything
+This creates a separate environment for the Nemo project to install and manage its Python packages without affecting other projects.
 
-```
-npm install
-```
+4. Activate the virtual environment.
 
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
+```powershell
+ .\.venv\Scripts\Activate.ps1
+ ```
 
-### Settings
+This activates the virtual environment so that the commands you run use the packages installed for Nemo.
 
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
+5. Install the required libraries.
 
-| Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
+```powershell
+python -m pip install -r requirements.txt
+ ```
 
-# HOW TO USE
+This installs all the Python packages required to run Nemo, including Flask and python-dotenv.
 
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
+6. Configure the .env file.
 
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
+- The user must create a .env file in the project's root folder.
+- They can copy the existing .env.example file instead of creating everything manually.
+- The file contains important configuration settings, such as SECRET_KEY and ADMIN_PIN.
+- The user should replace the placeholder values with their own values.
 
-If your item is not visible in the home page it means somebody bought it.
+```powershell
+Copy-Item .env.example .env
+ ```
+This creates a .env file using .env.example as its template.
 
-## Instalation (new)
+7. Initialize the database.
 
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
+```powershell
+python setup_db.py
+ ```
 
-    docker compose up
+This creates the database and the tables needed to store lost and found item details.
 
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
+8. Run Nemo.
 
-## Folder structure
+```powershell
+python run.py 
+ ```
+ 
+This starts the Nemo web application on your local computer.
 
-```
-nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
-  app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
-```
+9. Open the application in a browser.
 
-## API
+The user can open a web browser and visit the local address to access the application.
+http://127.0.0.1:5050
 
-You need a API key for all of these. Mail us to get it.
+**CONFIGURATION**:-
+SECRET_KEY	                      Secret key used by the application.
+ADMIN_PIN	                           PIN used to access the admin section.
+PORT	                                Port on which Nemo runs.
+HIDE_AFTER_DAYS	                 Number of days used to determine when older items are hidden.
 
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
-
-## Testing
-
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
-
-##Database
-
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
-
-## FAQ
-
-**Is there an admin page?**
-No.
-
-**Can I use it without internet?**
-No, see above
-
-**How the matching works?**
-TODO write this later
-
-## Contributing
-
-All code should be in TypeScript. Before sending a pull request please make sure that you
-
-## Screenshots
-
-![home page](docs/images/home-final-FINAL(2).png)
-
-## Credits
-
-```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
