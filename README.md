@@ -152,3 +152,30 @@ nemo/
 
 ![Admin login page](admin.jpeg)
 
+**TESTING**:-
+- Nemo uses automated tests located in tests/test_app.py.
+- The tests can be executed from the project's root directory.
+- The command used to run them is:
+
+```powershell
+python -m unittest discover -s tests
+```
+To run six test checks
+
+Get-Content tests\test_app.py | Select-String "def test_"
+
+
+Test	                                    What it verifies
+test_report_message_and_return	      Reporting an item, its confirmation message and return functionality.
+test_bad_report_is_rejected	            Invalid item reports are rejected.
+test_old_items_are_hidden	            Older items are hidden according to the application's rules.
+test_possible_matches	                  The application identifies potential matching items.
+test_api_hides_private_fields	            Private information is excluded from API responses.
+test_admin_needs_pin	                  Administrator access requires a PIN.
+
+All 6 tests passed the local test run.
+
+**LICENSE**:-
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
