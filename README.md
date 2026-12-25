@@ -136,3 +136,19 @@ nemo/
 
 **SCREENSHOTS**:-
 
+### Homepage
+
+![Nemo Homepage](homepage.jpeg)
+
+### Lost item form
+
+![Lost item form](lost-item.jpeg)
+
+### Found item form
+
+![Found item form](found-item.jpeg)
+
+### Admin login 
+
+![Admin login page](admin.jpeg)
+
