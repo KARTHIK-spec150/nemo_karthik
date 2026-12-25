@@ -134,4 +134,5 @@ nemo/
 └── setup_db.py                   # Database initialization
 ```
 
+**SCREENSHOTS**:-
 
