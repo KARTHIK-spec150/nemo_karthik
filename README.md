@@ -1,22 +1,22 @@
-**NEMO**
+# NEMO
 
-**PROJECT DESCRIPTION**:-
-Nemo is a website based on the concept of lost and found specially made for college students.It is a platform where students can report lost or found belongings and search for items reported by others.The application helps connect students who have lost their belongings with those who have found them. It is built using Python and Flask.
+## PROJECT DESCRIPTION:-
+Nemo is a web application based on the concept of lost and found specifically designed for college students. It is a platform where students can report lost or found belongings and search for items reported by others. The application helps connect students who have lost their belongings with those who have found them. It is built using Python and Flask.
 
-**FEATURES**:-
+## FEATURES:-
 - Report a lost item with its relevant details.
 - Report an item that you have found.
 - Search for lost and found items.
 - Filter items based on their type and category.
 - View the number of matching search results.
 
-**REQUIREMENTS**:-
+## REQUIREMENTS:-
 - Python
 - pip (Python package installer)
 - Flask
 - python-dotenv
 
-**INSTALLATION & SETUP**:-
+## INSTALLATION & SETUP:-
 1. Download or clone the repository.
 Obtain project files from Github.
       
@@ -35,7 +35,7 @@ This creates a separate environment for the Nemo project to install and manage i
 
 ```powershell
  .\.venv\Scripts\Activate.ps1
- ```
+```
 
 This activates the virtual environment so that the commands you run use the packages installed for Nemo.
 
@@ -43,7 +43,7 @@ This activates the virtual environment so that the commands you run use the pack
 
 ```powershell
 python -m pip install -r requirements.txt
- ```
+```
 
 This installs all the Python packages required to run Nemo, including Flask and python-dotenv.
 
@@ -56,14 +56,14 @@ This installs all the Python packages required to run Nemo, including Flask and 
 
 ```powershell
 Copy-Item .env.example .env
- ```
+```
 This creates a .env file using .env.example as its template.
 
 7. Initialize the database.
 
 ```powershell
 python setup_db.py
- ```
+```
 
 This creates the database and the tables needed to store lost and found item details.
 
@@ -71,7 +71,7 @@ This creates the database and the tables needed to store lost and found item det
 
 ```powershell
 python run.py 
- ```
+```
  
 This starts the Nemo web application on your local computer.
 
@@ -80,22 +80,27 @@ This starts the Nemo web application on your local computer.
 The user can open a web browser and visit the local address to access the application.
 http://127.0.0.1:5050
 
-**CONFIGURATION**:-
-Variable	          Description
-SECRET_KEY	          Secret key used by the application.
-ADMIN_PIN	          PIN used to access the admin section.
-PORT	                Port on which Nemo runs.
-HIDE_AFTER_DAYS	    Number of days used to determine when older items are hidden.
-PORT defaults to 5050 & HIDE_AFTER_DAYS defaults to 30.
 
-**HOW TO USE NEMO**:-
+
+## CONFIGURATION:-
+
+| Variable | Description |
+|---|---|
+| SECRET_KEY | Secret key used by the application |
+| ADMIN_PIN | PIN used to access the admin section |
+| PORT | Port on which Nemo runs |
+| HIDE_AFTER_DAYS | Determines when older items are hidden |
+
+PORT- 5050 , HIDE_AFTER_DAYS- 30
+
+## HOW TO USE NEMO:-
 1. Report a lost item – Open the lost item form, enter the required details and submit it.
 2. Report a found item – Open the found item form, enter the details and submit it.
 3. Search for items – Use the search bar to find relevant items.
-4. Filter items – Use the available filters, such as item type and category.
-5. Access the admin section – Open the admin page and enter the configured admin PIN.
+5. Filter items – Use the available filters, such as item type and category.
+6. Access the admin section – Open the admin page and enter the configured admin PIN.
 
-**Project Structure**:-
+## Project Structure:-
 ```text
 nemo/
 │
@@ -134,7 +139,7 @@ nemo/
 └── setup_db.py                   # Database initialization
 ```
 
-**SCREENSHOTS**:-
+## SCREENSHOTS:-
 
 ### Homepage
 
@@ -152,7 +157,7 @@ nemo/
 
 ![Admin login page](admin.jpeg)
 
-**TESTING**:-
+## TESTING:-
 - Nemo uses automated tests located in tests/test_app.py.
 - The tests can be executed from the project's root directory.
 - The command used to run them is:
@@ -160,22 +165,19 @@ nemo/
 ```powershell
 python -m unittest discover -s tests
 ```
-To run six test checks
 
-Get-Content tests\test_app.py | Select-String "def test_"
+| Test | What it verifies |
+|---|---|
+| `test_report_message_and_return` | Reporting an item and its confirmation message |
+| `test_bad_report_is_rejected` | Invalid reports are rejected |
+| `test_old_items_are_hidden` | Older items are hidden |
+| `test_possible_matches` | Potential matching items |
+| `test_api_hides_private_fields` | Private fields are excluded from API responses |
+| `test_admin_needs_pin` | Admin access requires a PIN |
 
-
-Test	                                    What it verifies
-test_report_message_and_return	      Reporting an item, its confirmation message and return functionality.
-test_bad_report_is_rejected	            Invalid item reports are rejected.
-test_old_items_are_hidden	            Older items are hidden according to the application's rules.
-test_possible_matches	                  The application identifies potential matching items.
-test_api_hides_private_fields	            Private information is excluded from API responses.
-test_admin_needs_pin	                  Administrator access requires a PIN.
 
 All 6 tests passed the local test run.
 
-**LICENSE**:-
-## License
+## LICENSE:-
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
