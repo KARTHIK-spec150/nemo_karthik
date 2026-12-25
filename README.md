@@ -81,8 +81,57 @@ The user can open a web browser and visit the local address to access the applic
 http://127.0.0.1:5050
 
 **CONFIGURATION**:-
-SECRET_KEY	                      Secret key used by the application.
-ADMIN_PIN	                           PIN used to access the admin section.
-PORT	                                Port on which Nemo runs.
-HIDE_AFTER_DAYS	                 Number of days used to determine when older items are hidden.
+Variable	          Description
+SECRET_KEY	          Secret key used by the application.
+ADMIN_PIN	          PIN used to access the admin section.
+PORT	                Port on which Nemo runs.
+HIDE_AFTER_DAYS	    Number of days used to determine when older items are hidden.
+PORT defaults to 5050 & HIDE_AFTER_DAYS defaults to 30.
+
+**HOW TO USE NEMO**:-
+1. Report a lost item – Open the lost item form, enter the required details and submit it.
+2. Report a found item – Open the found item form, enter the details and submit it.
+3. Search for items – Use the search bar to find relevant items.
+4. Filter items – Use the available filters, such as item type and category.
+5. Access the admin section – Open the admin page and enter the configured admin PIN.
+
+**Project Structure**:-
+```text
+nemo/
+│
+├── app/                          # Main application code
+│   │
+│   ├── static/                   # Static resources
+│   │   └── style.css             # Web page styling
+│   │
+│   ├── templates/                # HTML templates
+│   │   ├── _card.html            # Reusable item card template
+│   │   ├── admin.html            # Admin page
+│   │   ├── admin_login.html      # Admin login page
+│   │   ├── base.html             # Shared page layout
+│   │   ├── index.html            # Homepage
+│   │   ├── item.html             # Individual item details
+│   │   ├── manage.html           # Item management page
+│   │   ├── report.html           # Lost and found reporting form
+│   │   └── reported.html         # Report confirmation page
+│   │
+│   ├── admin.py                  # Admin functionality
+│   ├── db.py                     # Database operations
+│   ├── items.py                  # Item-related functionality
+│   ├── matcher.py                # Item matching logic
+│   ├── schema.sql                # Database structure
+│   └── __init__.py               # Application initialization
+│
+├── data/                         # Sample data
+├── tests/                        # Automated tests
+│
+├── .env.example                  # Configuration template
+├── .gitignore                    # Git ignore rules
+├── LICENSE                       # Licensing information
+├── README.md                     # Project documentation
+├── requirements.txt              # Python dependencies
+├── run.py                        # Starts the application
+└── setup_db.py                   # Database initialization
+```
+
 
